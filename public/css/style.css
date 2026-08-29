@@ -1,0 +1,263 @@
+/* ===========================================================
+   MovieHub — custom styles (plain CSS, no build step required).
+   Utility classes in the HTML are handled by the Tailwind Play CDN.
+   =========================================================== */
+
+:root {
+  --bg: #0a0a0f;
+  --panel: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --brand: #f43f5e;
+  --brand-2: #9333ea;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(244, 63, 94, 0.08), transparent),
+    radial-gradient(900px 500px at 0% 0%, rgba(139, 92, 246, 0.08), transparent),
+    #0a0a0f;
+  min-height: 100vh;
+}
+
+/* ---------- Light theme ---------- */
+html:not(.dark) {
+  --panel: rgba(15, 23, 42, 0.04);
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+}
+html:not(.dark) body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(244, 63, 94, 0.06), transparent),
+    radial-gradient(900px 500px at 0% 0%, rgba(139, 92, 246, 0.06), transparent),
+    #f8fafc;
+}
+
+/* ---------- Reusable component classes ---------- */
+.input {
+  background: rgba(22, 22, 31, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #fff;
+  width: 100%;
+  outline: none;
+}
+.input::placeholder {
+  color: #64748b;
+}
+.input:focus {
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.4);
+}
+html:not(.dark) .input {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  color: #fff;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.4);
+  transition: opacity 0.2s ease;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+html:not(.dark) .btn-ghost {
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #334155;
+}
+html:not(.dark) .btn-ghost:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.icon-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.glass {
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+html:not(.dark) .glass {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.nav-link {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+html:not(.dark) .nav-link {
+  color: #475569;
+}
+html:not(.dark) .nav-link:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+.stat-card {
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+
+/* ---------- Flash messages ---------- */
+.flash {
+  border-width: 1px;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+.flash-success {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.15);
+  color: #a7f3d0;
+}
+.flash-error {
+  border-color: rgba(244, 63, 94, 0.4);
+  background: rgba(244, 63, 94, 0.15);
+  color: #fecdd3;
+}
+.flash-info {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.15);
+  color: #bae6fd;
+}
+
+/* ---------- Admin sidebar active link ---------- */
+.admin-link[aria-current='page'] {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+}
+
+/* ---------- Movie card ---------- */
+.movie-card .play-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.movie-card:hover .play-overlay {
+  opacity: 1;
+}
+
+/* ---------- Animations ---------- */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-toast {
+  animation: toastIn 0.25s ease;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up > * {
+  animation: fadeUp 0.5s ease both;
+}
+
+/* ---------- Line clamp ---------- */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- Skeleton ---------- */
+.skeleton {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.75rem;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

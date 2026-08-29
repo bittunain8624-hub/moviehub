@@ -1,0 +1,21 @@
+# Dependency directories
+node_modules/
+
+# Env files (keep .env.example committed)
+.env
+
+# Uploads (keep folder structure but ignore user content)
+public/uploads/posters/*
+public/uploads/backdrops/*
+!public/uploads/posters/.gitkeep
+!public/uploads/backdrops/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

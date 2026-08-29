@@ -1,0 +1,96 @@
+<%- include('partials/layout-open') %>
+
+<section class="relative">
+  <div class="absolute inset-0 h-[420px]">
+    <img src="<%= movie.backdrop || movie.poster || '/images/hero.svg' %>" alt="" class="w-full h-full object-cover opacity-30"
+      onerror="this.src='/images/hero.svg'" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/70 to-ink-900/30"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 pt-10 pb-10 grid md:grid-cols-4 gap-8">
+    <div class="md:col-span-1">
+      <img src="<%= movie.poster || '/images/placeholder.svg' %>" alt="<%= movie.title %>"
+        class="rounded-2xl shadow-2xl border border-white/10 w-full"
+        onerror="this.src='/images/placeholder.svg'" />
+    </div>
+
+    <div class="md:col-span-3">
+      <h1 class="font-display text-3xl md:text-5xl font-extrabold text-white"><%= movie.title %></h1>
+      <div class="flex flex-wrap items-center gap-3 mt-3 text-sm text-slate-300">
+        <% if (movie.releaseYear) { %><span><%= movie.releaseYear %></span><% } %>
+        <% if (movie.releaseDate) { %><span class="text-slate-500">•</span><span><%= movie.releaseDate.toISOString().slice(0,10) %></span><% } %>
+        <% if (movie.runtime) { %><span class="text-slate-500">•</span><span><%= movie.runtime %> min</span><% } %>
+        <% if (movie.genres && movie.genres.length) { %><span class="text-slate-500">•</span><span><%= movie.genres.join(', ') %></span><% } %>
+        <% if (movie.rating) { %>
+          <span class="text-slate-500">•</span>
+          <span class="flex items-center gap-1 text-amber-300"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5 4.8 1.3 7-6.3-3.4L5.7 21l1.3-7-5-4.8 7-.9z"/></svg><%= movie.rating.toFixed(1) %>/10</span>
+        <% } %>
+      </div>
+
+      <p class="mt-5 text-slate-300 leading-relaxed max-w-3xl"><%= movie.description || 'No description available.' %></p>
+
+      <% if (movie.director) { %><p class="mt-4 text-sm text-slate-400"><span class="text-slate-200 font-medium">Director:</span> <%= movie.director %></p><% } %>
+      <% if (movie.cast && movie.cast.length) { %>
+        <p class="mt-2 text-sm text-slate-400"><span class="text-slate-200 font-medium">Cast:</span> <%= movie.cast.join(', ') %></p>
+      <% } %>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <% if (movie.watchUrl) { %><a href="/watch/<%= movie.slug %>" class="btn-primary">▶ Watch Now</a><% } %>
+        <% if (movie.trailerUrl) { %><a href="<%= movie.trailerUrl %>" target="_blank" rel="noopener" class="btn-ghost">🎬 Watch Trailer</a><% } %>
+      </div>
+
+      <!-- Watch options (legal sources only) -->
+      <div class="mt-8">
+        <h3 class="font-display text-lg font-semibold text-white mb-3">Where to Watch (Authorized)</h3>
+        <% var sources = (movie.sources && movie.sources.length) ? movie.sources : []; %>
+        <% if (movie.watchUrl) { %><% sources = sources.concat([{ name: 'Official Provider', type: 'Streaming', url: movie.watchUrl }]); %><% } %>
+        <% if (sources.length) { %>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <% sources.forEach(function (s) { %>
+              <a href="<%= s.url %>" target="_blank" rel="noopener"
+                class="glass rounded-xl p-4 flex items-center justify-between hover:border-brand-500/40 transition">
+                <div>
+                  <p class="text-white font-medium"><%= s.name %></p>
+                  <span class="text-xs text-brand-400"><%= s.type %></span>
+                </div>
+                <span class="text-slate-400">↗</span>
+              </a>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <p class="text-slate-500 text-sm">No authorized watch sources listed yet.</p>
+        <% } %>
+
+        <% if (movie.downloadUrl) { %>
+          <div class="mt-4 glass rounded-xl p-4 border border-emerald-500/20">
+            <p class="text-sm text-emerald-300 font-medium mb-2">Authorized download</p>
+            <a href="<%= movie.downloadUrl %>" target="_blank" rel="noopener" class="btn-ghost !border-emerald-500/40">⬇ Download (Official)</a>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trailer -->
+<% if (embedTrailer) { %>
+  <section class="max-w-7xl mx-auto px-4 mt-8">
+    <h2 class="font-display text-2xl font-bold text-white mb-4">Trailer</h2>
+    <div class="aspect-video rounded-2xl overflow-hidden border border-white/10">
+      <iframe src="<%= embedTrailer %>" class="w-full h-full" allowfullscreen title="Trailer"></iframe>
+    </div>
+  </section>
+<% } %>
+
+<!-- Related -->
+<% if (related && related.length) { %>
+  <section class="max-w-7xl mx-auto px-4 mt-12">
+    <h2 class="font-display text-2xl font-bold text-white mb-4">Related Movies</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+      <% related.forEach(function (m) { %><%- include('partials/movie-card', { movie: m }) %><% }); %>
+    </div>
+  </section>
+<% } %>
+
+<%- include('partials/layout-close') %>
+

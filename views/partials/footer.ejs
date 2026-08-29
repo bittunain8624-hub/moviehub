@@ -1,0 +1,42 @@
+<footer class="border-t border-white/5 bg-ink-900">
+  <div class="max-w-7xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <span class="grid place-items-center w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-purple-600">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm6 4v8l6-4-6-4z"/></svg>
+        </span>
+        <span class="font-display font-extrabold text-white">Movie<span class="text-brand-500">Hub</span></span>
+      </div>
+      <p class="text-sm text-slate-400">Discover movies and where to watch them legally. We only link to authorized streaming, rental and purchase sources.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3">Explore</h4>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li><a href="/movies" class="hover:text-white">Movies</a></li>
+        <li><a href="/latest" class="hover:text-white">Latest</a></li>
+        <li><a href="/popular" class="hover:text-white">Popular</a></li>
+        <li><a href="/genres" class="hover:text-white">Genres</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3">Legal</h4>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li><a href="/discover" class="hover:text-white">Discover</a></li>
+        <li><span class="opacity-60">No pirated content</span></li>
+        <li><span class="opacity-60">Official sources only</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-3">Account</h4>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li><a href="/login" class="hover:text-white">Login</a></li>
+        <li><a href="/register" class="hover:text-white">Register</a></li>
+        <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %><li><a href="/admin" class="hover:text-white">Admin</a></li><% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="text-center text-xs text-slate-500 py-5 border-t border-white/5">
+    © <%= new Date().getFullYear() %> MovieHub. For demonstration only. All viewing/download links point to authorized providers.
+  </div>
+</footer>
+

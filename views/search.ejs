@@ -1,0 +1,30 @@
+<%- include('partials/layout-open') %>
+
+<section class="max-w-7xl mx-auto px-4 pt-10">
+  <h1 class="font-display text-3xl md:text-4xl font-extrabold text-white mb-6">Search Movies</h1>
+
+  <form action="/search" method="get" class="relative max-w-2xl">
+    <svg class="w-5 h-5 text-slate-400 absolute left-4 top-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search-input" name="q" value="<%= q %>" autocomplete="off" placeholder="Search by name, actor, director, genre or year…"
+      class="input !pl-11 !py-3 w-full text-base" />
+    <div id="search-suggestions" class="hidden absolute top-14 left-0 right-0 glass rounded-xl overflow-hidden z-50"></div>
+  </form>
+
+  <% if (!q) { %>
+    <p class="text-slate-400 mt-6">Type a query above to find movies in the library.</p>
+  <% } else if (movies && movies.length) { %>
+    <p class="text-sm text-slate-400 mt-6"><%= movies.length %> result(s) for “<span class="text-white"><%= q %></span>”</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mt-4">
+      <% movies.forEach(function (m) { %><%- include('partials/movie-card', { movie: m }) %><% }); %>
+    </div>
+  <% } else { %>
+    <div class="glass rounded-2xl p-12 text-center mt-6">
+      <p class="text-slate-200 text-lg">No results for “<span class="text-white"><%= q %></span>”.</p>
+      <p class="text-slate-500 text-sm mt-1">Try a broader term, or discover official information via our external source.</p>
+      <a href="/discover?q=<%= encodeURIComponent(q) %>" class="btn-primary inline-flex mt-4">Search the web (Discover)</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/layout-close') %>
+
